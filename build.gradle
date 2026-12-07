@@ -32,7 +32,6 @@ publishMods {
         accessToken = System.getenv("MODRINTH_TOKEN")
         projectId = project.project_id_modrinth
         minecraftVersions.addAll(project.game_versions.split(","))
-        client.set(true)
     }
 
     curseforge("curseforgeFabric") {
