@@ -25,12 +25,14 @@ publishMods {
         minecraftVersions.addAll(project.game_versions.split(","))
         changelogType = "markdown"
         javaVersions.add(JavaVersion.current())
+        client.set(true)
     }
 
     def mrOptions = modrinthOptions {
         accessToken = System.getenv("MODRINTH_TOKEN")
         projectId = project.project_id_modrinth
         minecraftVersions.addAll(project.game_versions.split(","))
+        client.set(true)
     }
 
     curseforge("curseforgeFabric") {
