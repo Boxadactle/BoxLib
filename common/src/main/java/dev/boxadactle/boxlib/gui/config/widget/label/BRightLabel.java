@@ -23,12 +23,9 @@ public class BRightLabel extends BLabel {
      * Renders the label on the screen.
      *
      * @param guiGraphics the graphics object used for rendering
-     * @param mouseX      the x-coordinate of the mouse cursor
-     * @param mouseY      the y-coordinate of the mouse cursor
-     * @param delta       the time since the last frame update
      */
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
         RenderUtils.drawText(guiGraphics, message, this.getX() + this.getWidth() - GuiUtils.getTextRenderer().width(message), this.getY() + 5);
     }
 }

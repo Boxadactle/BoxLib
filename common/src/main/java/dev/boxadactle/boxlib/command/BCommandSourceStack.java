@@ -2,7 +2,7 @@ package dev.boxadactle.boxlib.command;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -11,7 +11,7 @@ import net.minecraft.world.phys.Vec3;
  * This interface represents a command source stack for BoxLib commands.
  * It extends the SharedSuggestionProvider interface.
  */
-public interface BCommandSourceStack extends SharedSuggestionProvider {
+public interface BCommandSourceStack extends SuggestionContext {
 
     /**
      * Sends a feedback message to the command source.

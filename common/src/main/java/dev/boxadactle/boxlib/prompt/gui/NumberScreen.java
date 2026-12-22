@@ -10,18 +10,21 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
+/** Base prompt for parsing and validating a number from a text field. */
 public abstract class NumberScreen<T extends Number> extends PromptScreen<T> {
 
     EditBox inputBox;
 
     Component message;
 
+    /** Creates a numeric prompt with the supplied title/message. */
     public NumberScreen(Screen parent, Component message) {
         super(parent);
 
         this.message = message;
     }
 
+    /** Parses the current field value, returning null when it is not a valid number. */
     protected @Nullable abstract T parse(String value);
 
     @Override
@@ -55,8 +58,8 @@ public abstract class NumberScreen<T extends Number> extends PromptScreen<T> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-        super.extractRenderState(guiGraphics, i, j, f);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
         if (inputBox != null) {
             if (!allowContinue()) {

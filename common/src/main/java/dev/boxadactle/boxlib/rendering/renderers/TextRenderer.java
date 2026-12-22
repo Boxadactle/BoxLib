@@ -10,31 +10,37 @@ import net.minecraft.util.debug.DebugValueAccess;
 
 import java.awt.*;
 
+/** Draws billboard text at a world-space position. */
 public class TextRenderer extends Renderer3D<TextRenderer> {
     Vec3<Double> pos;
     Component text;
     float size = 0.02F;
     boolean centered = true;
     float offset = 0.0F;
+    /** Creates a text renderer with the requested one-frame disposal behavior. */
     public TextRenderer(boolean disposeNextFrame) {
         super(disposeNextFrame);
     }
 
+    /** Sets the text's world-space position. */
     public TextRenderer setPos(Vec3<Double> pos) {
         this.pos = pos;
         return this;
     }
 
+    /** Sets the component whose plain text will be rendered. */
     public TextRenderer setText(Component text) {
         this.text = text;
         return this;
     }
 
+    /** Sets the text scale. */
     public TextRenderer setSize(float size) {
         this.size = size;
         return this;
     }
 
+    /** Sets the centered-alignment option for this renderer. */
     public TextRenderer setCentered(boolean centered) {
         this.centered = centered;
         return this;

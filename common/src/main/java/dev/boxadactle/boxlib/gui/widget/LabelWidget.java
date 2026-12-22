@@ -20,7 +20,7 @@ public class LabelWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         RenderUtils.drawText(guiGraphics, this.getMessage(), this.getX(), this.getY(), 14737632);
     }
 

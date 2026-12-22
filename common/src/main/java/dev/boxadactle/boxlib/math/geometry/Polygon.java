@@ -2,6 +2,7 @@ package dev.boxadactle.boxlib.math.geometry;
 
 import java.util.List;
 
+/** Polygon defined by an ordered list of two-dimensional vertices. */
 @SuppressWarnings("unchecked")
 public class Polygon<T extends Number> {
     public List<Vec2<T>> vertices;

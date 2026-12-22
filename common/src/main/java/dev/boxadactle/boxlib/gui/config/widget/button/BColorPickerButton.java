@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 
 import java.util.function.Consumer;
 
+/** Config option button that opens a screen for editing ARGB color channels. */
 public class BColorPickerButton extends BOptionButton<Integer> {
     Screen parent;
 
@@ -27,6 +28,7 @@ public class BColorPickerButton extends BOptionButton<Integer> {
      * @param value    the initial value of the button
      * @param function the function to consume the current value
      */
+    /** Creates a color option; {@code alpha} controls whether the alpha channel is editable. */
     public BColorPickerButton(String key, Screen parent, boolean alpha, Integer value, Consumer<Integer> function) {
         super(Component.translatable(key, Component.literal(" ")), value, function);
 
@@ -39,14 +41,15 @@ public class BColorPickerButton extends BOptionButton<Integer> {
         return null;
     }
 
+    /** Replaces the current color and immediately reports it to the configured consumer. */
     public void updateColor(int newColor) {
         this.currentValue = newColor;
         function.accept(newColor);
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor p_93657_, int mouseX, int mouseY, float delta) {
-        super.extractContents(p_93657_, mouseX, mouseY, delta);
+    public void extractContents(GuiGraphicsExtractor p_93657_) {
+        super.extractContents(p_93657_);
 
         int textWidth = GuiUtils.getTextRenderer().width(getMessage());
         int r = getWidth() / 2 + textWidth / 2;
@@ -127,8 +130,8 @@ public class BColorPickerButton extends BOptionButton<Integer> {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-            super.extractRenderState(guiGraphics, i, j, f);
+        public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+            super.extractRenderState(guiGraphics);
 
             RenderUtils.drawSquare(guiGraphics, width / 2 - 50, 35, 100, 60, getColor());
         }

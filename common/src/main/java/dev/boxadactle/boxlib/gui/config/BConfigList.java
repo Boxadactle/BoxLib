@@ -102,14 +102,14 @@ public class BConfigList extends ContainerObjectSelectionList<BConfigList.Config
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor guiGraphics, int i, int i1, boolean b, float v) {
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean b) {
             AbstractWidget w = (AbstractWidget)widget;
 
             w.setX(getX());
             w.setY(getY());
             w.setWidth(getWidth());
 
-            w.extractRenderState(guiGraphics, i, i1, v);
+            w.extractRenderState(guiGraphics);
         }
     }
 
@@ -153,7 +153,7 @@ public class BConfigList extends ContainerObjectSelectionList<BConfigList.Config
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor guiGraphics, int i, int j, boolean bl, float f) {
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean bl) {
             AbstractWidget w1 = (AbstractWidget) widget1;
             AbstractWidget w2 = (AbstractWidget) widget2;
 
@@ -168,8 +168,8 @@ public class BConfigList extends ContainerObjectSelectionList<BConfigList.Config
             w2.setY(getY());
             w2.setWidth(getWidth() / 2 - p2);
 
-            w1.extractRenderState(guiGraphics, i, j, f);
-            w2.extractRenderState(guiGraphics, i, j, f);
+            w1.extractRenderState(guiGraphics);
+            w2.extractRenderState(guiGraphics);
         }
     }
 

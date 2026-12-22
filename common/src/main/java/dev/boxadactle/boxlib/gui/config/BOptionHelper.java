@@ -29,7 +29,7 @@ public interface BOptionHelper {
      * @return The cancel button.
      */
     default Button createCancelButton(Consumer<Button> ButtonConsumer) {
-        return new Button.Builder(GuiUtils.CANCEL, ButtonConsumer::accept)
+        return Button.builder(GuiUtils.CANCEL, ButtonConsumer::accept)
                 .build();
     }
 
@@ -50,7 +50,7 @@ public interface BOptionHelper {
      * @return The cancel button.
      */
     default Button createDoneButton(Consumer<Button> ButtonConsumer) {
-        return new Button.Builder(GuiUtils.DONE, ButtonConsumer::accept).build();
+        return Button.builder(GuiUtils.DONE, ButtonConsumer::accept).build();
     }
 
     /**
@@ -60,7 +60,7 @@ public interface BOptionHelper {
      * @return The back button.
      */
     default Button createBackButton(Screen parent) {
-        return new Button.Builder(GuiUtils.BACK, b -> ClientUtils.setScreen(parent))
+        return Button.builder(GuiUtils.BACK, b -> ClientUtils.setScreen(parent))
                 .build();
     }
 
@@ -71,7 +71,7 @@ public interface BOptionHelper {
      * @return The save button.
      */
     default Button createSaveButton(Consumer<Button> saveConsumer) {
-        return new Button.Builder(GuiUtils.SAVE, saveConsumer::accept)
+        return Button.builder(GuiUtils.SAVE, saveConsumer::accept)
                 .build();
     }
 
@@ -82,7 +82,7 @@ public interface BOptionHelper {
      * @return The ok button.
      */
     default Button createOkButton(Consumer<Button> saveConsumer) {
-        return new Button.Builder(GuiUtils.OK, saveConsumer::accept)
+        return Button.builder(GuiUtils.OK, saveConsumer::accept)
                 .build();
     }
 

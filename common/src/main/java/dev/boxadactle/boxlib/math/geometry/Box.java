@@ -1,5 +1,6 @@
 package dev.boxadactle.boxlib.math.geometry;
 
+/** Mutable axis-aligned 3D bounds represented by an origin and width, height, and depth. */
 public class Box<T extends Number> {
     public T x;
     public T y;
@@ -9,6 +10,7 @@ public class Box<T extends Number> {
     public T height;
     public T depth;
     
+    /** Creates bounds beginning at {@code (x, y, z)} with the supplied dimensions. */
     public Box(T x, T y, T z, T width, T height, T depth) {
         this.x = x;
         this.y = y;

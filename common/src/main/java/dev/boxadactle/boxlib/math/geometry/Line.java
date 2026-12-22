@@ -1,5 +1,6 @@
 package dev.boxadactle.boxlib.math.geometry;
 
+/** A mutable two-dimensional line in slope-intercept form, {@code y = slope*x + yIntercept}. */
 @SuppressWarnings("unchecked")
 public class Line<T extends Number> {
     public T slope;

@@ -6,21 +6,25 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.util.debug.DebugValueAccess;
 
+/** Draws a connected sequence of line segments through the supplied world-space points. */
 public class PathRenderer extends Renderer3D<PathRenderer> {
     Vec3<Double>[] points;
 
     float width = 3.0F;
 
+    /** Creates a path renderer with the requested one-frame disposal behavior. */
     public PathRenderer(boolean disposeNextFrame) {
         super(disposeNextFrame);
     }
 
+    /** Replaces the path points; adjacent points are joined in array order. */
     @SafeVarargs
     public final PathRenderer setPoints(Vec3<Double>... points) {
         this.points = points;
         return this;
     }
 
+    /** Sets the width of each path segment. */
     public PathRenderer setWidth(float width) {
         this.width = width;
         return this;

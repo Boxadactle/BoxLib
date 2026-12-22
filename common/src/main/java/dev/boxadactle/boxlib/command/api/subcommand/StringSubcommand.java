@@ -7,10 +7,12 @@ import dev.boxadactle.boxlib.command.BCommandSourceStack;
 import dev.boxadactle.boxlib.command.api.BArgumentSubcommand;
 import dev.boxadactle.boxlib.command.api.CommandExecutor;
 
+/** Command argument node that parses a single unquoted string token. */
 public class StringSubcommand extends BArgumentSubcommand<String> {
     protected String name;
     protected CommandExecutor<String> executor;
 
+    /** Creates a string argument node and its execution handler. */
     public StringSubcommand(String name, CommandExecutor<String> executor) {
         this.name = name;
         this.executor = executor;

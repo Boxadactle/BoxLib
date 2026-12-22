@@ -25,12 +25,15 @@ import java.lang.reflect.Field;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
+/** Builds a configuration screen by reflecting over an object's fields and annotations. */
 public class AutoConfigGui {
 
+    /** Starts automatic config UI generation for the supplied config object. */
     public static AutoConfigGuiBuilder start(Object config, Screen parent) {
         return new AutoConfigGuiBuilder(config, parent);
     }
 
+    /** Builder for the screen and its footer; controls are inferred from config field types and annotations. */
     public static class AutoConfigGuiBuilder implements BOptionHelper {
 
         Object config;
@@ -46,16 +49,19 @@ public class AutoConfigGui {
             setFooterProvider(this::createDoneButton);
         }
 
+        /** Changes the screen to return to when the generated screen closes. */
         public AutoConfigGuiBuilder parent(Screen parent) {
             this.parent = parent;
             return this;
         }
 
+        /** Sets a footer factory with access to the footer layout and parent screen. */
         public AutoConfigGuiBuilder setFooterProvider(Function2<LinearLayout, Screen, Button> footerProvider) {
             this.footerProvider = footerProvider;
             return this;
         }
 
+        /** Sets a footer factory that receives only the parent screen. */
         public AutoConfigGuiBuilder setFooterProvider(Function<Screen, Button> footerProvider) {
             return setFooterProvider((layout, screen) -> layout.addChild(footerProvider.apply(screen)));
         }

@@ -3,7 +3,7 @@ package dev.boxadactle.boxlib.util;
 import dev.boxadactle.boxlib.math.geometry.Rect;
 import dev.boxadactle.boxlib.math.geometry.Vec2;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -73,7 +73,7 @@ public class RenderUtils {
      * @param v           The v-coordinate of the top-left corner of the texture.
      */
     public static void drawTexture(Identifier texture, GuiGraphicsExtractor guiGraphics, int x, int y, int width, int height, int u, int v) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, width, height);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, width, height);
     }
 
     /**

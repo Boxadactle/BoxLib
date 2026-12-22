@@ -216,7 +216,7 @@ public abstract class BOptionScreen extends OptionsSubScreen implements BOptionH
      * @param link the link to the wiki that will open when the button is clicked
      */
     protected void setWiki(Component label, String link) {
-        this.addRenderableWidget(new Button.Builder(label, b -> {
+        this.addRenderableWidget(Button.builder(label, b -> {
             ClientUtils.openLinkConfirmScreen(link, this);
         }).bounds(3, 3, BOptionHelper.buttonWidth(ButtonType.TINY), BOptionHelper.buttonHeight() - 3).build());
     }

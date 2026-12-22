@@ -24,7 +24,7 @@ public class BLabel extends BOptionButton<Object> {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor p_93657_, int mouseX, int mouseY, float delta) {
+    public void extractContents(GuiGraphicsExtractor p_93657_) {
         RenderUtils.drawText(p_93657_, message, this.getX(), this.getY() + 5);
     }
 

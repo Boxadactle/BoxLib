@@ -1,5 +1,6 @@
 package dev.boxadactle.boxlib.util;
 
+import com.mojang.blaze3d.platform.Window;
 import dev.boxadactle.boxlib.math.geometry.Rect;
 import dev.boxadactle.boxlib.math.geometry.Vec2;
 import net.minecraft.client.MouseHandler;
@@ -27,7 +28,8 @@ public class MouseUtils {
      * @return The mouse position as a Vec2 object.
      */
     public static Vec2<Integer> getMousePos() {
-        return new Vec2<>((int)Math.round(getMouse().xpos()), (int)Math.round(getMouse().ypos()));
+        Window window = ClientUtils.getClient().getWindow();
+        return new Vec2<>((int)Math.round(getMouse().getScaledXPos(window)), (int)Math.round(getMouse().getScaledYPos(window)));
     }
 
     /**

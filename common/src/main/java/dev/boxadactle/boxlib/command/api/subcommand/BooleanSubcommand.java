@@ -7,10 +7,12 @@ import dev.boxadactle.boxlib.command.BCommandSourceStack;
 import dev.boxadactle.boxlib.command.api.BArgumentSubcommand;
 import dev.boxadactle.boxlib.command.api.CommandExecutor;
 
+/** Command argument node that parses a boolean value. */
 public class BooleanSubcommand extends BArgumentSubcommand<Boolean> {
     protected String name;
     protected CommandExecutor<Boolean> executor;
 
+    /** Creates a boolean argument node and its execution handler. */
     public BooleanSubcommand(String name, CommandExecutor<Boolean> executor) {
         this.name = name;
         this.executor = executor;

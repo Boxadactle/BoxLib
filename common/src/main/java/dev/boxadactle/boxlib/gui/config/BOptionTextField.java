@@ -39,8 +39,8 @@ public abstract class BOptionTextField<T> extends EditBox implements BOptionEntr
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor p_93657_, int mouseX, int mouseY, float delta) {
-        super.extractWidgetRenderState(p_93657_, mouseX, mouseY, delta);
+    public void extractWidgetRenderState(GuiGraphicsExtractor p_93657_) {
+        super.extractWidgetRenderState(p_93657_);
 
         if (isInvalid()) {
             RenderUtils.drawSquare(p_93657_, new Rect<>(this.getX(), this.getY(), this.width, this.height), GuiUtils.applyAlpha(GuiUtils.RED, 0.4f));

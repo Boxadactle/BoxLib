@@ -12,6 +12,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 
+/** Base screen for prompts that return a typed value or a cancellation result. */
 public abstract class PromptScreen<T> extends Screen implements BOptionHelper {
     Screen parent;
     Consumer2<Boolean, T> dataConsumer;
@@ -21,20 +22,24 @@ public abstract class PromptScreen<T> extends Screen implements BOptionHelper {
     protected HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
     protected FrameLayout frame;
 
+    /** Creates a prompt that returns to {@code parent} when accepted or dismissed. */
     protected PromptScreen(Screen parent) {
         super(Component.literal("BoxLib prompt screen"));
 
         this.parent = parent;
     }
 
+    /** @return the value produced by this screen when accepted */
     protected abstract T getData();
 
+    /** @return whether the current input can be accepted */
     protected abstract boolean allowContinue();
 
     protected boolean hasButtons() {
         return true;
     }
 
+    /** Supplies the callback invoked with acceptance state and the resulting value. */
     public void onData(Consumer2<Boolean, T> dataConsumer) {
         this.dataConsumer = dataConsumer;
     }

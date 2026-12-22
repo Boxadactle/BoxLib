@@ -18,7 +18,7 @@ public class BSpacingEntry extends BOptionButton<Object> {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int i1, float v) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
     }
 
     /**

@@ -7,10 +7,12 @@ import dev.boxadactle.boxlib.command.BCommandSourceStack;
 import dev.boxadactle.boxlib.command.api.BArgumentSubcommand;
 import dev.boxadactle.boxlib.command.api.CommandExecutor;
 
+/** Command argument node that parses a 64-bit integer. */
 public class LongSubcommand extends BArgumentSubcommand<Long> {
     protected String name;
     protected CommandExecutor<Long> executor;
 
+    /** Creates a long integer argument node and its execution handler. */
     public LongSubcommand(String name, CommandExecutor<Long> executor) {
         this.name = name;
         this.executor = executor;

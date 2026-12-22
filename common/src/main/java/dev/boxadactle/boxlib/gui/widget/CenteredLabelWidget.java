@@ -21,7 +21,7 @@ public class CenteredLabelWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         RenderUtils.drawTextCentered(guiGraphics, getMessage(), getX() + width / 2, getY());
     }
 

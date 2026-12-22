@@ -7,10 +7,12 @@ import dev.boxadactle.boxlib.command.BCommandSourceStack;
 import dev.boxadactle.boxlib.command.api.BArgumentSubcommand;
 import dev.boxadactle.boxlib.command.api.CommandExecutor;
 
+/** Command argument node that parses a 64-bit floating-point number. */
 public class DoubleSubcommand extends BArgumentSubcommand<Double> {
     protected String name;
     protected CommandExecutor<Double> executor;
 
+    /** Creates a double argument node and its execution handler. */
     public DoubleSubcommand(String name, CommandExecutor<Double> executor) {
         this.name = name;
         this.executor = executor;

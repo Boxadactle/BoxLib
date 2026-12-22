@@ -7,10 +7,12 @@ import dev.boxadactle.boxlib.command.BCommandSourceStack;
 import dev.boxadactle.boxlib.command.api.BArgumentSubcommand;
 import dev.boxadactle.boxlib.command.api.CommandExecutor;
 
+/** Command argument node that parses a 32-bit integer. */
 public class IntegerSubcommand extends BArgumentSubcommand<Integer> {
     protected String name;
     protected CommandExecutor<Integer> executor;
 
+    /** Creates an integer argument node and its execution handler. */
     public IntegerSubcommand(String name, CommandExecutor<Integer> executor) {
         this.name = name;
         this.executor = executor;
