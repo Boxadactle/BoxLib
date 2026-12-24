@@ -5,7 +5,6 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.151' apply false
 
     id "me.modmuss50.mod-publish-plugin" version "2.2.1"
-    id "com.github.breadmoirai.github-release" version "2.5.2"
 }
 
 subprojects {
@@ -38,9 +37,7 @@ publishMods {
         from cfOptions
         file project(":fabric")
         modLoaders.addAll("fabric", "quilt")
-        requires {
-            slug = "fabric-api"
-        }
+        requires('fabric-api')
         displayName = "[Fabric ${project.minecraft_version}] v${project.version}"
     }
 
@@ -55,9 +52,7 @@ publishMods {
         from mrOptions
         file project(":fabric")
         modLoaders.addAll("fabric", "quilt")
-        requires {
-            slug = "fabric-api"
-        }
+        requires("fabric-api")
         displayName = "[Fabric ${project.minecraft_version}] v${project.version}"
     }
 
@@ -67,28 +62,10 @@ publishMods {
         modLoaders.add("neoforge")
         displayName = "[Neoforge ${project.minecraft_version}] v${project.version}"
     }
-}
 
-githubRelease {
-    owner = "Boxadactle"
-    repo = "BoxLib"
-    tagName = "$project.version"
-    targetCommitish = "dev"
-    releaseName = "BoxLib $project.version"
-    generateReleaseNotes = true
-    body = """BoxLib $project.version for Minecraft $project.minecraft_version
-
-${new File(rootProject.rootDir, project.changelog_file).text}
-"""
-    authorization = "Token ${System.getenv("GITHUB_TOKEN")}"
-
-    var files = []
-    for (String platform : project.enabled_platforms.split(',')) {
-        files += fileTree("$platform/build/libs") {
-            include "*$project.version*"
-        }
+    github {
+        repository.set("Boxadactle/BoxLib")
+        accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
+        commitish.set("dev")
     }
-    releaseAssets = files
-
-//    dryRun = true
 }
