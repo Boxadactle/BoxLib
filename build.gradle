@@ -8,6 +8,8 @@ plugins {
 }
 
 subprojects {
+    apply plugin: 'me.modmuss50.mod-publish-plugin'
+
     repositories {
         mavenCentral()
         maven { url = "https://maven.terraformersmc.com/releases/" }
@@ -15,7 +17,7 @@ subprojects {
 }
 
 publishMods {
-    changelog = new File(rootProject.rootDir, project.changelog_file).text
+    changelog = new File(rootProject.rootDir, changelog_file).text
     type = STABLE
 
     def cfOptions = curseforgeOptions {
@@ -31,6 +33,7 @@ publishMods {
         accessToken = System.getenv("MODRINTH_TOKEN")
         projectId = project.project_id_modrinth
         minecraftVersions.addAll(project.game_versions.split(","))
+        environment = CLIENT_ONLY
     }
 
     curseforge("curseforgeFabric") {
@@ -38,6 +41,7 @@ publishMods {
         file project(":fabric")
         modLoaders.addAll("fabric", "quilt")
         requires('fabric-api')
+
         displayName = "[Fabric ${project.minecraft_version}] v${project.version}"
     }
 
@@ -52,7 +56,7 @@ publishMods {
         from mrOptions
         file project(":fabric")
         modLoaders.addAll("fabric", "quilt")
-        requires("fabric-api")
+        requires('fabric-api')
         displayName = "[Fabric ${project.minecraft_version}] v${project.version}"
     }
 
@@ -64,8 +68,12 @@ publishMods {
     }
 
     github {
+        accessToken.set(System.getenv("GITHUB_TOKEN"))
         repository.set("Boxadactle/BoxLib")
-        accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
         commitish.set("dev")
+
+        displayName = "BoxLib v${project.version} for Minecraft $minecraft_version"
+
+        allowEmptyFiles = true
     }
 }
